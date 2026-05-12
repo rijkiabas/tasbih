@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tasbihdigital</title>
+</head>
+<style>
+    body{
+        margin: 0;
+    }
+    .dzikir label{
+        display: block;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        font-size: 20px;
+        color: rgb(21, 192, 21);
+        text-align: center;
+        margin-bottom: -20px;
+        margin-top: 50px;top
+    }
+    .dzikir input{
+
+        border-radius: 10px;
+        font-size: 20px;
+        display: block;
+        width: 244px;
+        margin: 10px auto;
+        padding: 10px;
+        color: rgb(21, 192, 21);
+        border-color: #01923d;
+        text-align: center;
+        justify-content: center;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+    .btn-tambah{
+        background: linear-gradient(135deg, #2ecc71, #01923d);
+        box-shadow: 0 2px 8px rgb(86, 86, 86);
+        height: 120px;
+        width: 120px;
+        border-radius: 50px;
+        display: flex;
+        justify-content: center;
+        margin: 20px auto;
+        font-size: 40px;
+        color: aliceblue;
+        align-items: center;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+    .btn-angka{
+        background: linear-gradient(135deg, #2ecc71, #01923d);
+        box-shadow: 0 2px 8px rgb(86, 86, 86);
+        height: 100px;
+        width: 270px;
+        display: flex;
+        border-radius: 20px;
+        margin: 30px auto;
+        font-size: 50px;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+        color: aliceblue;
+        align-items: center;
+        justify-content: center;
+        
+    }
+    .btn-reset{
+        background: linear-gradient(135deg, #ff0000, #920101);
+        box-shadow: 0 2px 8px rgb(86, 86, 86);
+        height: 50px;
+        width: 50px;
+        border-radius: 40px;
+        justify-content: center;
+        align-items: center;
+        margin: 20px auto;
+        display: flex;
+        color: aliceblue;
+        border: none;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+    .btn-group{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+    .btn-tambah, .btn-reset{
+        margin-right: -30px;
+        margin-left: 50px;
+    
+    }
+    .tasbih{
+        color: rgb(0, 0, 0);
+        text-align: center;
+        margin-top: 5%;
+    }
+    .footer{
+        text-align: center;
+        padding-bottom: 30px;
+    }
+    .nama{
+        color: #01923d;
+        font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    }
+    .btn-angka:hover, .btn-reset:hover, .btn-tambah:hover{
+        transform:translateY(-4px) ;
+        box-shadow: 0 2px 5px rgb(0, 0, 0, 0.2);
+    }
+    .btn-angka:active, .btn-reset:active, .btn-tambah:active{
+        transform: scale(0.95);
+        box-shadow: 0 2px 5px rgb(0, 0, 0, 0.2);
+    }
+    .kotak{
+        position: absolute;
+        background-position: center;
+        top: 50%;
+        left: 50%;
+        margin-top: 10px;
+        transform: translate(-50%, -50%);
+        width: 350px;
+        height: 560px;
+        background-color: rgb(228, 253, 236);
+        z-index: -1;
+        justify-content: center;
+        align-items: center;
+        display: flex;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgb(0, 0, 0,0.6);
+    }
+</style>
+<body>
+    <div>
+        <p class="tasbih">TASBIH DIGITAL</p>
+    </div>
+    <div class="dzikir">
+        <form action="proses.php" method="post">
+            <label for="dzikir">DZIKIR</label><br>
+            <input type="text" id="dzikir" name="dzikir" placeholder="Masukan Dzikir">
+        </form>
+        <buttom id="btnAngka" class="btn-angka">0</buttom>
+    </div>
+    <div class="btn-group">
+        <buttom class="btn-tambah" onclick="tambah()">Tap</buttom>
+        <button class="btn-reset" onclick="reset()">Reset</button>
+    </div>
+    <div>
+        <p class="footer">Made by <span id="nama" class="nama">ABAY</span></p>
+    </div>
+    <div class="kotak"></div>
+<script>
+    let angka = 0;
+
+    const btnAngka = document.getElementById("btnAngka");
+    const btnTambah = document.querySelector(".btn-tambah");
+    const btnReset = document.querySelector(".btn-reset")
+    const dzikir = document.getElementById("dzikir")
+
+    btnAngka.innerText = angka;
+    btnTambah.addEventListener("click",function () {
+        angka++;
+        btnAngka.innerText =angka;
+    });
+
+    btnReset.addEventListener("click", function () {
+        angka=0;
+        btnAngka.innerText=angka;
+
+        dzikir.value ="";
+    });
+
+    window.onload =function tambah(){
+        angka++;
+        document.getElementById("btnTambah").textContent=angka;
+        localStorage.setItem("angkatasbih", angka);
+
+        if(navigator.vibrate){
+            navigator.vibrate(50);
+        }
+    };
+    function reset() {
+       if (confirm("Apakah yakin ingin mereset dzikir?")) {
+        document.getElementById("btnAngka").innerText=0;
+        localStorage.removeItem("angkatasbih");
+
+        if(navigator.vibrate){
+            navigator.vibrate([100,50,100]);
+        }
+       }
+    };
+</script>
+</body>
+</html>
